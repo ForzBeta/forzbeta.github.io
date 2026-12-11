@@ -276,7 +276,7 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
   letter-spacing: -.04em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 42px rgba(0, 229, 255, .28), 0 0 90px rgba(0, 229, 255, .12);
+  text-shadow: 0 0 34px rgba(0, 229, 255, .18);
 }
 .ac-unit { font-family: var(--mono); font-size: 1.05rem; color: var(--muted); text-transform: uppercase; letter-spacing: .26em; padding-bottom: .35em; }
 .ac-sub { margin: 4px 0 16px; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
