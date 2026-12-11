@@ -1,23 +1,24 @@
 # techmiguel.github.io
 
-Portafolio y blog personal. Jekyll nativo de GitHub Pages: sin build local.
+Personal portfolio and blog. Plain Jekyll on GitHub Pages: no local build needed.
 
-- **Nuevo post:** `_posts/AAAA-MM-DD-titulo.md` con front matter `title:` y `tags:`.
-- **Proyectos:** editar `_data/projects.yml`.
-- **Estilo:** `assets/css/style.css` (colores en `:root`).
+- **Posts:** `tools/dist/BlogEditor.exe`, or by hand in `_posts/YYYY-MM-DD-title.md`.
+- **Projects:** one file per project in `_projects/` (front matter: `title`, `repo`, `order`, `year`, `summary`, `tags`, optional `cover`). Page at `/projects/<file-name>/`.
+- **Style:** `assets/css/style.css` (colors in `:root`).
 
-## Publicar
+## Blog editor
 
 ```sh
-git init -b main && git add . && git commit -m "init"
-gh repo create techmiguel.github.io --public --source . --push
+cd tools
+python test_blog_editor.py
+python -m PyInstaller --onefile --windowed --name BlogEditor --distpath dist --workpath build --specpath build blog_editor.py
 ```
 
-Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
+First run asks for this folder (saved in `%APPDATA%\techmiguel-blog-editor.json`). *Publish* = save + `git commit` + `pull --rebase` + `push`, using your existing git credentials. Images are copied to `assets/img/posts/`.
 
-## Dominio propio (más adelante)
+## Custom domain (later)
 
-1. Crear un archivo `CNAME` en la raíz con el dominio (ej. `miguel.dev`).
-2. En `_config.yml` cambiar `url:` a `https://miguel.dev`.
-3. DNS: registros `A` del apex → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `CNAME` de `www` → `techmiguel.github.io`.
-4. Settings → Pages → marcar *Enforce HTTPS*.
+1. Add a `CNAME` file at the root with the domain (e.g. `miguel.dev`).
+2. Set `url:` in `_config.yml` to `https://miguel.dev`.
+3. DNS: apex `A` records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` `CNAME` → `techmiguel.github.io`.
+4. Settings → Pages → *Enforce HTTPS*.

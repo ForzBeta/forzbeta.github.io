@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="post project">
+  <p class="meta"><a href="{{ '/#projects' | relative_url }}">← projects</a> · {{ page.year }} · {{ page.tags | join: ' · ' }}</p>
+  <h1>{{ page.title }}</h1>
+  <p class="lead">{{ page.summary }}</p>
+  {% if page.cover %}<img class="cover" src="{{ page.cover }}" alt="{{ page.title }}">{% endif %}
+  {{ content }}
+  <a class="repo" href="https://github.com/{{ site.github_user }}/{{ page.repo }}">→ github.com/{{ site.github_user }}/{{ page.repo }}</a>
+</article>

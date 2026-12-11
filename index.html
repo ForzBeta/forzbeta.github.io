@@ -3,17 +3,18 @@ layout: default
 ---
 <section class="hero">
   <p class="meta">// {{ site.tagline }}</p>
-  <h1>Hardware que piensa<br>en el borde<span class="accent">.</span></h1>
+  <h1>Hardware that thinks<br>at the edge<span class="accent">.</span></h1>
   <p class="lead">{{ site.description }}</p>
 </section>
 
-<section id="proyectos">
-  <h2 class="label">01 / proyectos</h2>
+<section id="projects">
+  <h2 class="label">01 / projects</h2>
   <div class="grid">
-    {% for p in site.data.projects %}
-    <a class="card" href="{{ p.url }}">
+    {% assign projects = site.projects | sort: 'order' %}
+    {% for p in projects %}
+    <a class="card" href="{{ p.url | relative_url }}">
       <div class="card-head">
-        <h3>{{ p.name }}</h3>
+        <h3>{{ p.title }}</h3>
         <span class="meta">{{ p.year }}</span>
       </div>
       <p>{{ p.summary }}</p>
@@ -24,11 +25,11 @@ layout: default
 </section>
 
 <section>
-  <h2 class="label">02 / blog</h2>
+  <h2 class="label">02 / writing</h2>
   <ul class="posts">
     {% for post in site.posts limit: 5 %}
     <li><time>{{ post.date | date: '%Y-%m-%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
     {% endfor %}
   </ul>
-  <p><a class="more" href="{{ '/blog/' | relative_url }}">todos los posts →</a></p>
+  <p><a class="more" href="{{ '/blog/' | relative_url }}">all posts →</a></p>
 </section>

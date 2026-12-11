@@ -98,6 +98,22 @@ table { border-collapse: collapse; width: 100%; font-size: .92rem; }
 th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
 hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 
+/* página de proyecto */
+.project h1 { margin-bottom: 12px; }
+.project .lead { margin: 0 0 40px; }
+.project .cover { display: block; width: 100%; margin-bottom: 48px; background: #fff; }
+.project td img { margin: 0; }
+.post a.repo {
+  display: inline-block;
+  margin-top: 48px;
+  padding: 14px 20px;
+  font-family: var(--mono);
+  font-size: .9rem;
+  border: 1px solid var(--accent);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.post a.repo:hover { background: rgba(0, 229, 255, .08); }
+
 /* resaltado rouge */
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cp { color: #5c6370; font-style: italic; }
 .highlight .k, .highlight .kd, .highlight .kt, .highlight .kn { color: var(--accent2); }

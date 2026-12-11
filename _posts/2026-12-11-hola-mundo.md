@@ -1,16 +1,14 @@
 ---
-title: Hola, mundo
-tags: [meta]
+title: "Hello, world"
+tags: ["meta"]
 ---
 
-Primer post. Aquí escribiré sobre firmware, diseño de PCBs e IA que corre en microcontroladores.
-
-Para publicar un post nuevo basta con crear un archivo en `_posts/` con el formato `AAAA-MM-DD-titulo.md`:
+First post. I'll write here about firmware, PCB design and AI that runs on microcontrollers.
 
 ```c
 void app_main(void) {
-    printf("hola, mundo\n");
+    printf("hello, world\n");
 }
 ```
 
-> Del sensor a la inferencia, sin nube.
+> From sensor to inference, no cloud required.
