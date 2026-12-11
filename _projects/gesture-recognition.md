@@ -32,3 +32,5 @@ Two Conv1D blocks (~110 K parameters) on 1-second windows of 6-axis data. Conv1D
 ## Results
 
 **98.5 %** on 201 held-out samples. All 3 errors are between *up* and *down*; left, right and rest are perfectly separated.
+
+Trained and evaluated with the IMU in one fixed mount; behaviour under other orientations was not tested.
