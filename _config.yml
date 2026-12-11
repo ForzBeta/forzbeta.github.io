@@ -13,6 +13,8 @@ social:
   name: Miguel
   links:
     - https://github.com/techmiguel
+    - https://www.linkedin.com/in/techmigue/
+    - https://x.com/techmigue
 
 permalink: /blog/:year/:title/
 markdown: kramdown
