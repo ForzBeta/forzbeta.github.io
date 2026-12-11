@@ -64,6 +64,26 @@ The per-state currents from `docs/experimento-consumo.md` turned into battery da
 
 Lab pages use the `lab` layout (a `post` article inside the default shell) so the content can be written in Markdown.
 
+### LoadPilot rules (`/lab/loadpilot/`)
+
+A simulated day in which LoadPilot's rule engine decides which loads stay on. The engine is a line-by-line port of `lib/core/Rules.cpp`, and the configs come from `lib/core/Templates.h` — but both are *generated*: `tools/export_loadpilot.py` compiles the real `Rules.cpp` with `g++`, runs 810 states through it (including the exact boundaries at 40 %, 60 %, 800 W and the schedule edges) and the JS port has to match every decision.
+
+| Piece | File |
+|---|---|
+| Rules port | `assets/js/loadpilot-rules.js` |
+| Scenario model | `assets/js/loadpilot-sim.js` |
+| UI | `assets/js/loadpilot-demo.js`, `_includes/loadpilot-demo.html` |
+| Config from the C++ templates | `assets/loadpilot/config.json` |
+| Exporter (compiles + runs the C++) | `tools/export_loadpilot.py`, `tools/loadpilot_rules_ref.cpp` |
+| Parity test | `node tools/test_loadpilot_rules.mjs` |
+
+```sh
+python tools/export_loadpilot.py    # needs g++ and the LoadPilot repo at B:/dev/InversorMaestro
+node tools/test_loadpilot_rules.mjs # 810/810 decisions identical to the compiled engine
+```
+
+MinGW installed under a path with spaces makes `ld` fail on `default-manifest.o`; the exporter uses `B:\mingw64\bin\g++.exe` when it exists.
+
 ## Custom domain (later)
 
 1. Add a `CNAME` file at the root with the domain (e.g. `miguel.dev`).

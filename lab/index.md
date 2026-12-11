@@ -21,4 +21,9 @@ Interactive pieces built from the projects rather than about them: the same mode
     <p>Per-state currents measured with an INA219, turned into days of battery — and into the reason listening is 99 % of the budget.</p>
     <p class="tags">Power · Measurement · ESP32-S3</p>
   </a>
+  <a class="card" href="{{ '/lab/loadpilot/' | relative_url }}">
+    <div class="card-head"><h3>A day with five relays</h3><span class="meta">2026</span></div>
+    <p>LoadPilot's rule engine — compiled from the firmware and checked against it — deciding what stays on during a blackout.</p>
+    <p class="tags">ESP8266 · Rules · Solar</p>
+  </a>
 </div>

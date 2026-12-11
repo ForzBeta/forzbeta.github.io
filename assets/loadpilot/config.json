@@ -1,0 +1,219 @@
+{
+ "relays": [
+  {
+   "kind": "freezer",
+   "name": "Freezer",
+   "essential": true,
+   "nominalW": 0.0,
+   "minOnS": 0,
+   "minOffS": 180,
+   "default": {
+    "type": "cycle",
+    "onS": 3600,
+    "offS": 3600
+   },
+   "rules": [
+    {
+     "action": {
+      "type": "on",
+      "onS": 0,
+      "offS": 0
+     },
+     "conditions": [
+      {
+       "var": 0,
+       "op": 2,
+       "value": 1.0,
+       "value2": 0.0,
+       "holdS": 30
+      }
+     ]
+    },
+    {
+     "action": {
+      "type": "cycle",
+      "onS": 3600,
+      "offS": 18000
+     },
+     "conditions": [
+      {
+       "var": 0,
+       "op": 2,
+       "value": 0.0,
+       "value2": 0.0,
+       "holdS": 30
+      },
+      {
+       "var": 1,
+       "op": 0,
+       "value": 40.0,
+       "value2": 5.0,
+       "holdS": 60
+      }
+     ]
+    },
+    {
+     "action": {
+      "type": "cycle",
+      "onS": 3600,
+      "offS": 3600
+     },
+     "conditions": [
+      {
+       "var": 0,
+       "op": 2,
+       "value": 0.0,
+       "value2": 0.0,
+       "holdS": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "pump",
+   "name": "Pump",
+   "essential": false,
+   "nominalW": 600.0,
+   "minOnS": 1200,
+   "minOffS": 0,
+   "default": {
+    "type": "off",
+    "onS": 0,
+    "offS": 0
+   },
+   "rules": [
+    {
+     "action": {
+      "type": "on",
+      "onS": 0,
+      "offS": 0
+     },
+     "conditions": [
+      {
+       "var": 4,
+       "op": 1,
+       "value": 800.0,
+       "value2": 200.0,
+       "holdS": 120
+      },
+      {
+       "var": 1,
+       "op": 1,
+       "value": 60.0,
+       "value2": 5.0,
+       "holdS": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "ac",
+   "name": "AC",
+   "essential": false,
+   "nominalW": 0.0,
+   "minOnS": 0,
+   "minOffS": 0,
+   "default": {
+    "type": "off",
+    "onS": 0,
+    "offS": 0
+   },
+   "rules": [
+    {
+     "action": {
+      "type": "on",
+      "onS": 0,
+      "offS": 0
+     },
+     "conditions": [
+      {
+       "var": 0,
+       "op": 2,
+       "value": 1.0,
+       "value2": 0.0,
+       "holdS": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "lights",
+   "name": "Lights",
+   "essential": false,
+   "nominalW": 0.0,
+   "minOnS": 0,
+   "minOffS": 0,
+   "default": {
+    "type": "off",
+    "onS": 0,
+    "offS": 0
+   },
+   "rules": [
+    {
+     "action": {
+      "type": "on",
+      "onS": 0,
+      "offS": 0
+     },
+     "conditions": [
+      {
+       "var": 6,
+       "op": 3,
+       "value": 1140.0,
+       "value2": 1380.0,
+       "holdS": 0
+      },
+      {
+       "var": 1,
+       "op": 1,
+       "value": 30.0,
+       "value2": 5.0,
+       "holdS": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "emergency",
+   "name": "Emergency",
+   "essential": false,
+   "nominalW": 0.0,
+   "minOnS": 0,
+   "minOffS": 0,
+   "default": {
+    "type": "off",
+    "onS": 0,
+    "offS": 0
+   },
+   "rules": [
+    {
+     "action": {
+      "type": "on",
+      "onS": 0,
+      "offS": 0
+     },
+     "conditions": [
+      {
+       "var": 0,
+       "op": 2,
+       "value": 0.0,
+       "value2": 600.0,
+       "holdS": 30
+      },
+      {
+       "var": 6,
+       "op": 3,
+       "value": 1140.0,
+       "value2": 420.0,
+       "holdS": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

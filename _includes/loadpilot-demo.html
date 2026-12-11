@@ -1,0 +1,44 @@
+<figure class="ww lp" id="loadpilot-demo" data-config="{{ '/assets/loadpilot/config.json' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <div class="ww-head">
+    <p class="ww-title">// loadpilot · one day, five relays</p>
+    <p class="ww-status"><span class="dot"></span><span>rules exported from the firmware</span></p>
+  </div>
+
+  <div class="lp-bar">
+    <span class="lp-time js-lp-time">06:00</span>
+    <span class="lp-pill js-lp-soc">62 %</span>
+    <span class="lp-pill js-lp-grid">grid</span>
+    <span class="lp-load js-lp-load">—</span>
+  </div>
+
+  <canvas class="lp-canvas js-lp-canvas" role="img" aria-label="Battery, solar, load and the five relay timelines over 24 hours"></canvas>
+
+  <ul class="lp-cards js-lp-cards"></ul>
+
+  <input class="lp-scrub js-lp-scrub" type="range" min="0" max="1439" value="360" step="1" aria-label="time of day">
+
+  <div class="lp-controls">
+    <button type="button" class="ww-btn ww-btn-main js-lp-play">▶ play day</button>
+    <button type="button" class="ww-btn js-lp-outage">cut the grid</button>
+    <button type="button" class="ww-btn js-lp-clear">restore</button>
+  </div>
+
+  <div class="lp-params">
+    <label class="lp-param">
+      <span>Battery</span>
+      <input class="js-lp-cap" type="range" min="2" max="12" step="0.5" value="5">
+      <output class="js-lp-cap-val">5.0 kWh</output>
+    </label>
+    <label class="lp-param">
+      <span>Solar peak</span>
+      <input class="js-lp-peak" type="range" min="0" max="5000" step="100" value="3000">
+      <output class="js-lp-peak-val">3000 W</output>
+    </label>
+  </div>
+
+  <p class="lp-note js-lp-note">—</p>
+</figure>
+
+<script src="{{ '/assets/js/loadpilot-rules.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/loadpilot-sim.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/loadpilot-demo.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
