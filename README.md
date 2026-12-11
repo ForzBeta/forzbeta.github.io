@@ -16,26 +16,23 @@ python -m PyInstaller --onefile --windowed --name BlogEditor --distpath dist --w
 
 First run asks for this folder (saved in `%APPDATA%\techmiguel-blog-editor.json`). *Publish* = save + `git commit` + `pull --rebase` + `push`, using your existing git credentials. Images are copied to `assets/img/posts/`.
 
-## Gesture demo (browser inference)
+## Gesture demo (built, not published)
 
-`/projects/gesture-recognition/` replays held-out IMU windows through the real model, in plain JS — no TensorFlow.js, no CDN.
+A browser inference demo for `gesture-recognition` was built and pulled back off the site: the dataset was captured with the IMU in one fixed orientation, so the model does not generalise to another mount. Recover it from commit `5249b7e` if the data is ever re-collected with rotation coverage.
+
+What is left in the repo is the offline path, which stays excluded from the Jekyll build:
 
 | Piece | File |
 |---|---|
-| Weights + replay data | `assets/demo/gesture/{model.json,weights.bin,replay.json,replay.bin}` |
-| Forward pass (~120 lines) | `assets/js/gesture-model.js` |
-| UI | `assets/js/gesture-demo.js`, `_includes/gesture-demo.html`, CSS block in `style.css` |
-| Exporter | `tools/export_gesture_demo.py` |
-| Parity test | `tools/test_gesture_demo.mjs` |
-
-Regenerate the assets after retraining (reads the `.keras`, the CSVs and `norm_params.npz` from `../gesture_recognition/server_python_capture_data`):
+| Exporter (weights + replay windows) | `tools/export_gesture_demo.py` |
+| JS/Keras parity test | `tools/test_gesture_demo.mjs` |
 
 ```sh
 python tools/export_gesture_demo.py     # needs tensorflow + scikit-learn
-node tools/test_gesture_demo.mjs        # JS vs Keras: max |Δp| ~5e-7, 38/40 windows
+node tools/test_gesture_demo.mjs        # max |Δp| ~5e-7 against Keras
 ```
 
-The exporter fails loudly if the numpy reference doesn't reproduce Keras, so a wrong label order or a changed split can't slip through. Class order is alphabetical (`abajo, arriba, derecha, izquierda, reposo`) because that is what `LabelEncoder` and the firmware use; `displayOrder` in `model.json` is the human order.
+The exporter fails loudly if the numpy reference does not reproduce Keras, which is how a wrong label order gets caught: `LabelEncoder` sorts classes alphabetically (`abajo, arriba, derecha, izquierda, reposo`), and the firmware uses that same order.
 
 ## Custom domain (later)
 
