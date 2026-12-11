@@ -38,3 +38,7 @@ The audio never leaves the tab: it is decoded, windowed and classified in JavaSc
 | Time | ~9 ms MFCC + ~9 ms inference per clip, in one tab |
 
 The weights are the `modelo_float.tflite` the firmware was quantised from; the ESP32 runs its int8 version in 16 KB. Both are checked against each other in [`tools/test_wakeword_demo.mjs`](https://github.com/techmiguel/techmiguel.github.io/blob/main/tools/test_wakeword_demo.mjs) before anything here is published.
+
+---
+
+Next experiment: [how long NEO lasts on a pack](/lab/autonomy/) — the measured current of every state, turned into days.

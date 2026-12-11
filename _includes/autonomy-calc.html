@@ -1,0 +1,38 @@
+<figure class="ww ac" id="autonomy">
+  <div class="ww-head">
+    <p class="ww-title">// autonomy · 3 × 18650 → 5 V</p>
+    <p class="ww-status"><span class="dot"></span><span>measured states · one assumed efficiency</span></p>
+  </div>
+
+  <div class="ac-verdict">
+    <span class="ac-days js-ac-days">—</span>
+    <span class="ac-unit">days</span>
+  </div>
+  <p class="ac-sub js-ac-sub">—</p>
+
+  <div class="ac-bar js-ac-bar" aria-hidden="true"></div>
+  <ul class="ac-legend js-ac-legend"></ul>
+
+  <div class="ac-controls">
+    <label class="ac-control">
+      <span>Interactions per day</span>
+      <input class="js-ac-n" type="range" min="0" max="300" step="5" value="30">
+      <output class="js-ac-n-val">30 / day</output>
+    </label>
+    <label class="ac-control">
+      <span>Seconds speaking per answer</span>
+      <input class="js-ac-speak" type="range" min="1" max="30" step="0.5" value="2.5">
+      <output class="js-ac-speak-val">2.5 s</output>
+    </label>
+    <label class="ac-control">
+      <span>Capacity per cell</span>
+      <input class="js-ac-cap" type="range" min="2" max="3.5" step="0.05" value="3">
+      <output class="js-ac-cap-val">9.0 Ah pack</output>
+    </label>
+  </div>
+
+  <p class="ac-insight js-ac-insight">—</p>
+  <p class="ac-stats js-ac-stats">—</p>
+</figure>
+
+<script src="{{ '/assets/js/autonomy-calc.js' | relative_url }}" defer></script>

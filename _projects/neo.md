@@ -40,7 +40,7 @@ Server:   Whisper → intent ─┬─ command → real APIs
 
 ![Wake word confusion matrix](https://raw.githubusercontent.com/techmiguel/neo-robot/main/docs/metrics/wake_word_20261020/matriz_confusion_int8.png)
 
-The wake word also runs in your browser, with the same front-end and the same weights: [try it on a real clip or your own voice](/lab/wakeword/).
+The wake word also runs in your browser, with the same front-end and the same weights: [try it on a real clip or your own voice](/lab/wakeword/). And the measured currents become a battery estimate here: [how long NEO lasts](/lab/autonomy/).
 
 ## Failure modes, handled
 
