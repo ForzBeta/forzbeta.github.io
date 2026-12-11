@@ -34,15 +34,19 @@ node tools/test_gesture_demo.mjs        # max |Δp| ~5e-7 against Keras
 
 The exporter fails loudly if the numpy reference does not reproduce Keras, which is how a wrong label order gets caught: `LabelEncoder` sorts classes alphabetically (`abajo, arriba, derecha, izquierda, reposo`), and the firmware uses that same order.
 
-## Lab: wake word in the browser
+## Lab
 
-`/lab/wakeword/` runs NEO's wake-word detector client-side: MFCC 148×40 with the firmware's own filterbank, c0/CMN normalisation, and the float32 CNN — no TensorFlow.js, no CDN. It replays real dataset clips and can record 1.5 s from the microphone; nothing is uploaded.
+Interactive experiments under `/lab/`, each one built on measured data rather than on a mock-up.
+
+### Wake word in the browser (`/lab/wakeword/`)
+
+NEO's wake-word detector client-side: MFCC 148×40 with the firmware's own filterbank, c0/CMN normalisation, and the float32 CNN — no TensorFlow.js, no CDN. It replays real dataset clips and can record 1.5 s from the microphone; nothing is uploaded.
 
 | Piece | File |
 |---|---|
 | MFCC + WAV parsing | `assets/js/wakeword-mfcc.js` |
 | Forward pass (~90 lines) | `assets/js/wakeword-model.js` |
-| UI | `assets/js/wakeword-demo.js`, `_includes/wakeword-demo.html`, `_layouts/lab.html` |
+| UI | `assets/js/wakeword-demo.js`, `_includes/wakeword-demo.html` |
 | Assets | `assets/wakeword/{model.json,weights.bin,filterbank.bin,reference.json,clips/}` |
 | Exporter | `tools/export_wakeword.py` |
 | Parity test | `tools/test_wakeword_demo.mjs` |
@@ -53,6 +57,10 @@ node tools/test_wakeword_demo.mjs   # JS vs TFLite: max |Δp| 4e-7, 6/6 clips
 ```
 
 The exporter takes the weights from `modelo_float.tflite` and the mel/Hann/DCT matrices from `mel_filterbank.h`, so the browser and the ESP32 share the same numbers. It fails if a numpy reference does not reproduce the TFLite interpreter.
+
+### Autonomy (`/lab/autonomy/`)
+
+The per-state currents from `docs/experimento-consumo.md` turned into battery days. Constants live in `assets/js/autonomy-calc.js`; the page labels what is measured (currents, durations, 5 V rail) and what is assumed (0.85 boost efficiency, no full discharge yet).
 
 Lab pages use the `lab` layout (a `post` article inside the default shell) so the content can be written in Markdown.
 
