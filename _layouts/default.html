@@ -6,7 +6,6 @@
   <meta name="color-scheme" content="dark">
   {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
   {% seo %}
-  {% feed_meta %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230a0b0e'/><path d='M3 4l4 4-4 4' stroke='%2300e5ff' stroke-width='2' fill='none'/><rect x='8' y='11' width='5' height='2' fill='%23ff2a6d'/></svg>">
 </head>
@@ -26,7 +25,7 @@
 
   <footer class="wrap foot">
     <span>© {{ 'now' | date: '%Y' }} {{ site.author }}</span>
-    <span><a href="{{ '/feed.xml' | relative_url }}">rss</a> · <a href="https://www.linkedin.com/in/techmigue/">linkedin</a> · <a href="https://x.com/techmigue">x</a> · <a href="https://github.com/{{ site.github_user }}">@{{ site.github_user }}</a></span>
+    <span><a href="https://www.linkedin.com/in/techmigue/">linkedin</a> · <a href="https://x.com/techmigue">x</a> · <a href="mailto:{{ site.email }}" title="{{ site.email }}">email</a> · <a href="https://github.com/{{ site.github_user }}">@{{ site.github_user }}</a></span>
   </footer>
 </body>
 </html>

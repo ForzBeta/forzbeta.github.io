@@ -7,6 +7,7 @@ locale: en_US
 url: https://techmiguel.github.io
 baseurl: ""
 github_user: techmiguel
+email: techmigue@gmail.com
 image: /assets/img/og.png
 logo: /assets/img/og.png
 social:
@@ -34,7 +35,6 @@ defaults:
     values: {layout: post}
 
 plugins:
-  - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
 
