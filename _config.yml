@@ -1,0 +1,21 @@
+title: Miguel
+tagline: Sistemas embebidos · Edge AI · Hardware abierto
+description: Ingeniero de sistemas embebidos. Firmware, hardware en KiCad e IA on-device — del sensor a la inferencia, sin nube.
+author: Miguel
+lang: es
+url: https://techmiguel.github.io
+baseurl: ""
+github_user: techmiguel
+
+permalink: /blog/:year/:title/
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - README.md

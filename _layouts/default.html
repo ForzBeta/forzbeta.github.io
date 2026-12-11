@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230a0b0e'/><path d='M3 4l4 4-4 4' stroke='%2300e5ff' stroke-width='2' fill='none'/><rect x='8' y='11' width='5' height='2' fill='%23ff2a6d'/></svg>">
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="logo" href="{{ '/' | relative_url }}"><span class="accent">&gt;</span> miguel<span class="cursor">_</span></a>
+    <nav>
+      <a href="{{ '/#proyectos' | relative_url }}">proyectos</a>
+      <a href="{{ '/blog/' | relative_url }}">blog</a>
+      <a href="https://github.com/{{ site.github_user }}">github</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    {{ content }}
+  </main>
+
+  <footer class="wrap foot">
+    <span>© {{ 'now' | date: '%Y' }} {{ site.author }}</span>
+    <span><a href="{{ '/feed.xml' | relative_url }}">rss</a> · <a href="https://github.com/{{ site.github_user }}">@{{ site.github_user }}</a></span>
+  </footer>
+</body>
+</html>
