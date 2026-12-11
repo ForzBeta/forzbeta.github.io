@@ -103,6 +103,10 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 .project .lead { margin: 0 0 40px; }
 .project .cover { display: block; width: 100%; margin-bottom: 48px; background: #fff; }
 .project td img { margin: 0; }
+.project table { display: block; overflow-x: auto; }
+.project td { vertical-align: top; }
+.post img { display: block; margin: 1.5em 0; background: #fff; }
+.post table img { margin: 0; }
 .post a.repo {
   display: inline-block;
   margin-top: 48px;
