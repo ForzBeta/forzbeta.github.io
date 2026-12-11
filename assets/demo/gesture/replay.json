@@ -1,0 +1,207 @@
+{
+  "window": 100,
+  "axes": 6,
+  "count": 40,
+  "windows": [
+    {
+      "label": "izquierda",
+      "src": "data_izquierda.csv",
+      "row": 57
+    },
+    {
+      "label": "reposo",
+      "src": "data_reposo.csv",
+      "row": 13
+    },
+    {
+      "label": "abajo",
+      "src": "data_abajo.csv",
+      "row": 106
+    },
+    {
+      "label": "abajo",
+      "src": "data_abajo.csv",
+      "row": 57
+    },
+    {
+      "label": "izquierda",
+      "src": "data_izquierda.csv",
+      "row": 133
+    },
+    {
+      "label": "abajo",
+      "src": "data_abajo.csv",
+      "row": 99
+    },
+    {
+      "label": "derecha",
+      "src": "data_derecha.csv",
+      "row": 190
+    },
+    {
+      "label": "abajo",
+      "src": "data_abajo.csv",
+      "row": 1
+    },
+    {
+      "label": "izquierda",
+      "src": "data_izquierda.csv",
+      "row": 46
+    },
+    {
+      "label": "derecha",
+      "src": "data_derecha.csv",
+      "row": 95
+    },
+    {
+      "label": "arriba",
+      "src": "data_arriba.csv",
+      "row": 159
+    },
+    {
+      "label": "abajo",
+      "src": "data_abajo.csv",
+      "row": 20
+    },
+    {
+      "label": "abajo",
+      "src": "data_abajo.csv",
+      "row": 52
+    },
+    {
+      "label": "arriba",
+      "src": "data_arriba.csv",
+      "row": 160
+    },
+    {
+      "label": "arriba",
+      "src": "data_arriba.csv",
+      "row": 199
+    },
+    {
+      "label": "izquierda",
+      "src": "data_izquierda.csv",
+      "row": 112
+    },
+    {
+      "label": "reposo",
+      "src": "data_reposo.csv",
+      "row": 114
+    },
+    {
+      "label": "reposo",
+      "src": "data_reposo.csv",
+      "row": 195
+    },
+    {
+      "label": "reposo",
+      "src": "data_reposo.csv",
+      "row": 197
+    },
+    {
+      "label": "derecha",
+      "src": "data_derecha.csv",
+      "row": 21
+    },
+    {
+      "label": "reposo",
+      "src": "data_reposo.csv",
+      "row": 47
+    },
+    {
+      "label": "reposo",
+      "src": "data_reposo.csv",
+      "row": 129
+    },
+    {
+      "label": "arriba",
+      "src": "data_arriba.csv",
+      "row": 182
+    },
+    {
+      "label": "derecha",
+      "src": "data_derecha.csv",
+      "row": 89
+    },
+    {
+      "label": "izquierda",
+      "src": "data_izquierda.csv",
+      "row": 188
+    },
+    {
+      "label": "izquierda",
+      "src": "data_izquierda.csv",
+      "row": 116
+    },
+    {
+      "label": "arriba",
+      "src": "data_arriba.csv",
+      "row": 167
+    },
+    {
+      "label": "abajo",
+      "src": "data_abajo.csv",
+      "row": 196
+    },
+    {
+      "label": "arriba",
+      "src": "data_arriba.csv",
+      "row": 68
+    },
+    {
+      "label": "reposo",
+      "src": "data_reposo.csv",
+      "row": 80
+    },
+    {
+      "label": "derecha",
+      "src": "data_derecha.csv",
+      "row": 123
+    },
+    {
+      "label": "derecha",
+      "src": "data_derecha.csv",
+      "row": 182
+    },
+    {
+      "label": "derecha",
+      "src": "data_derecha.csv",
+      "row": 88
+    },
+    {
+      "label": "abajo",
+      "src": "data_abajo.csv",
+      "row": 131
+    },
+    {
+      "label": "arriba",
+      "src": "data_arriba.csv",
+      "row": 23
+    },
+    {
+      "label": "izquierda",
+      "src": "data_izquierda.csv",
+      "row": 189
+    },
+    {
+      "label": "derecha",
+      "src": "data_derecha.csv",
+      "row": 157
+    },
+    {
+      "label": "izquierda",
+      "src": "data_izquierda.csv",
+      "row": 184
+    },
+    {
+      "label": "reposo",
+      "src": "data_reposo.csv",
+      "row": 153
+    },
+    {
+      "label": "arriba",
+      "src": "data_arriba.csv",
+      "row": 171
+    }
+  ]
+}

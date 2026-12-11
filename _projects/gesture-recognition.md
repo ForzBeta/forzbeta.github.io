@@ -23,6 +23,14 @@ A 5-class directional gesture classifier (up, down, left, right, rest) running f
 
 Two Conv1D blocks (~110 K parameters) on 1-second windows of 6-axis data. Conv1D because a directional sweep is defined by the *sequence* of accelerations: an MLP throws the time order away, and Conv2D would invent adjacency between unrelated sensor axes.
 
+## Run it
+
+Held-out windows from the test set — raw 6-axis data, 100 samples at 100 Hz — fed through the model in your browser. The weights are the float32 tensors from `gesture_model_float32.tflite`, fetched once; the forward pass is ~120 lines of plain JavaScript. No TensorFlow.js, no CDN, no server.
+
+{% include gesture-demo.html %}
+
+The replay draws 40 of the 201 held-out windows (8 per class). Expect a couple of misses, both inside the *up / down* pair — the same failure mode the model shows in training. In the browser the forward pass takes about 1 ms per window; the device's 1 Hz prediction cadence comes from the one-second window, not from the compute.
+
 ## Engineering decisions
 
 - **float32, not int8.** Normalised values are written straight into the input tensor; on a 1001-sample dataset it avoids quantization loss. The cost is a 437 KB model instead of ~110 KB.
