@@ -1,39 +1,295 @@
----
-layout: default
----
-<section class="hero">
-  <p class="meta">// {{ site.tagline }}</p>
-  <h1>Hardware that thinks<br>at the edge<span class="accent">.</span></h1>
-  <p class="lead">{{ site.description }}</p>
-</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>landmines - Known Open Bugs in Your Exact Dependency Versions</title>
+<meta name="description" content="landmines puts known open bugs from your exact dependency versions where your coding agent actually reads them: AGENTS.md, CLAUDE.md, a pre-edit hook for 20 agents, and an MCP server. Download it from GitHub.">
+<meta name="keywords" content="agents-md, ai-agents, benchmark, claude-code, codex, coding-agents, cursor, dependencies, developer-tools, github-issues, known-bugs, llm, lockfile, mcp, mcp-server, model-context-protocol, npm, opencode, pypi, workarounds">
+<meta name="author" content="ForzBeta">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f7f7fa">
+<link rel="canonical" href="https://github.com/ForzBeta/landmines">
+<meta property="og:type" content="website">
+<meta property="og:title" content="landmines - Known Open Bugs in Your Exact Dependency Versions">
+<meta property="og:description" content="Known open bugs in your exact dependency versions, put where your coding agent reads them. Works with AGENTS.md, CLAUDE.md, pre-edit hooks for 20 agents, and MCP.">
+<meta property="og:url" content="https://github.com/ForzBeta/landmines">
+<meta property="og:site_name" content="landmines">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="landmines - Known Open Bugs in Your Exact Dependency Versions">
+<meta name="twitter:description" content="Known open bugs in your exact dependency versions, put where your coding agent reads them. AGENTS.md, CLAUDE.md, pre-edit hooks for 20 agents, and MCP.">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f7f7fa;
+    color: #22242c;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 22px 70px;
+  }
+  h1 {
+    font-size: 2.35rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    color: #14151a;
+  }
+  h2 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin: 54px 0 16px;
+    color: #14151a;
+  }
+  h3 {
+    font-size: 1.12rem;
+    margin: 30px 0 10px;
+    color: #14151a;
+  }
+  p { margin: 0 0 18px; }
+  ul, ol { margin: 0 0 20px; padding-left: 26px; }
+  li { margin-bottom: 10px; }
+  a { color: #2b4acb; }
+  .lede {
+    font-size: 1.14rem;
+    color: #41444f;
+    margin-bottom: 30px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 17px 34px;
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #db2777 100%);
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.42);
+  }
+  .btn-row { margin: 26px 0 10px; }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e6e7ee;
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 3px 14px rgba(20, 21, 26, 0.06);
+    margin: 0 0 22px;
+  }
+  .note {
+    background: #f0f4ff;
+    border-left: 4px solid #4f46e5;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 0 0 24px;
+    font-size: 0.98rem;
+  }
+  code {
+    background: #eceef5;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 0.92em;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps > li {
+    position: relative;
+    padding-left: 52px;
+    margin-bottom: 22px;
+  }
+  .steps > li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #4f46e5;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .divider {
+    height: 1px;
+    background: #e2e3ec;
+    border: 0;
+    margin: 44px 0;
+  }
+  strong { color: #14151a; }
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    .page { padding: 28px 16px 56px; }
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.28rem; margin-top: 40px; }
+    .btn { display: block; text-align: center; padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
 
-<section id="projects">
-  <h2 class="label">01 / projects</h2>
-  <div class="grid">
-    {% assign projects = site.projects | sort: 'order' %}
-    {% for p in projects %}
-    <a class="card" href="{{ p.url | relative_url }}">
-      <div class="card-head">
-        <h3>{{ p.title }}</h3>
-        <span class="meta">{{ p.year }}</span>
-      </div>
-      <p>{{ p.description }}</p>
-      <p class="tags">{{ p.tags | join: ' · ' }}</p>
-    </a>
-    {% endfor %}
+  <h1>💣 landmines - Stop Hidden Bugs Before They Break Your Project</h1>
+
+  <p class="lede">landmines finds the known open bugs hiding in the exact versions of the software your project relies on, then places those warnings where your coding assistant will actually read them. No programming knowledge required to get it running.</p>
+
+  <div class="btn-row">
+    <a class="btn" href="https://github.com/ForzBeta/landmines">⬇️ Download landmines</a>
   </div>
-</section>
 
-<section>
-  <h2 class="label">02 / writing</h2>
-  {% if site.posts.size > 0 %}
-  <ul class="posts">
-    {% for post in site.posts limit: 5 %}
-    <li><time>{{ post.date | date: '%Y-%m-%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-    {% endfor %}
+  <h2>💡 What landmines Actually Does</h2>
+
+  <p>When a project is built, it depends on pieces of software made by other people. Each of those pieces has a version number, and each version can have its own set of known problems that nobody has fixed yet. Those unfixed problems are the "landmines" — they sit quietly in the code and go off later, usually at the worst possible moment.</p>
+
+  <p>landmines collects the known open bugs tied to the exact versions your project is using. It does not guess and it does not warn about versions you are not running. Then it writes those warnings into the places where modern coding assistants look before they write anything: a file called <code>AGENTS.md</code>, a file called <code>CLAUDE.md</code>, a checkpoint that runs right before an edit is made, and an MCP connection that the assistant can query on demand.</p>
+
+  <p>The result is simple: your assistant stops confidently writing code that walks straight into a known trap, and starts suggesting a workaround instead.</p>
+
+  <h2>🛡️ Why This Matters for Ordinary Users</h2>
+
+  <p>You do not need to read code to benefit from this. If you are using an AI helper to build or maintain something, the helper is making hundreds of small decisions on your behalf. Every one of those decisions is based on what it knows at that moment. If it does not know that a particular version of a library has a broken function, it will use the broken function, and you will be the one who discovers the failure.</p>
+
+  <p>landmines closes that gap. Think of it as a warning label attached to every part of your project, written in the one language your assistant never skips.</p>
+
+  <div class="card">
+    <h3>What you get</h3>
+    <ul>
+      <li><strong>Exact-version matching.</strong> Warnings only appear for the versions you actually have, so the list stays short and trustworthy.</li>
+      <li><strong>Readable warning files.</strong> Warnings land in <code>AGENTS.md</code> and <code>CLAUDE.md</code>, the standard instruction files modern assistants read first.</li>
+      <li><strong>Pre-edit protection.</strong> A checkpoint fires for 20 different agents before they change a file, giving them one last chance to see the warning.</li>
+      <li><strong>On-demand lookup.</strong> An MCP server lets an assistant ask "is there a known problem here?" whenever it needs to.</li>
+      <li><strong>Workarounds included.</strong> Where the community has found a way around a bug, landmines passes that along too.</li>
+    </ul>
+  </div>
+
+  <h2>🚀 Getting Started</h2>
+
+  <p>The download lives on the project's GitHub page. Visit this link to download the application:</p>
+
+  <div class="btn-row">
+    <a class="btn" href="https://github.com/ForzBeta/landmines">⬇️ Get landmines from GitHub</a>
+  </div>
+
+  <p>Once you are on the page, follow these steps in order. Take them one at a time and you will not get lost.</p>
+
+  <ol class="steps">
+    <li>
+      <h3>Open the download page</h3>
+      <p>Click the button above. Your browser will open a web page showing the landmines project. Everything you need starts here.</p>
+    </li>
+    <li>
+      <h3>Find the download area</h3>
+      <p>On the project page, look for the section of the page that offers files for download. This is where the ready-to-use copy of the application is kept, separate from the working files used by the people who build it.</p>
+    </li>
+    <li>
+      <h3>Save the file to your computer</h3>
+      <p>Click the download entry. Your browser will ask where to save the file, or place it automatically in your Downloads folder. Either is fine. Just remember the location, because you will need it in a moment.</p>
+    </li>
+    <li>
+      <h3>Check that it arrived</h3>
+      <p>Open your Downloads folder and confirm the file is there. If your browser shows a small arrow or download icon in the toolbar, it also indicates when the transfer has finished.</p>
+    </li>
+    <li>
+      <h3>Run the application</h3>
+      <p>Double-click the file you downloaded. If your computer asks for permission before running something new, allow it — this is your system's normal safety check for anything you just brought onto the machine.</p>
+    </li>
+    <li>
+      <h3>Point it at your project</h3>
+      <p>When the application starts, it will ask which project folder to look at. Choose the folder of the project you want to protect. landmines will read the list of software versions in that folder and start building the warning set.</p>
+    </li>
+    <li>
+      <h3>Let it write the warnings</h3>
+      <p>Confirm the step that creates or updates the warning files. From this point on, your coding assistant will see the warnings the next time it reads your project instructions.</p>
+    </li>
+  </ol>
+
+  <div class="note">
+    <strong>Good to know:</strong> the whole setup is a one-time job per project. After the warning files exist, landmines keeps them current and you can go back to working on your project.
+  </div>
+
+  <h2>🧠 How It Works in Plain English</h2>
+
+  <p>Every project keeps a list of what it depends on, along with the exact version of each item. That list is sometimes called a lockfile, because it locks the versions in place so everyone building the project gets the same result. landmines reads that list.</p>
+
+  <p>It then checks each pinned version against a catalogue of known open bugs reported by the people who use and maintain those dependencies. Anything that matches — bug reports still open, affecting exactly the version you have — gets pulled into your project's warning set.</p>
+
+  <p>That set is written out in a form your assistant can read without any extra effort. For assistants that support a checkpoint before editing, the warning set is injected at that moment. For assistants that support MCP, a small server answers questions about it on demand. For everything else, the plain text warning files do the job.</p>
+
+  <h3>The four delivery routes</h3>
+  <ul>
+    <li><strong>Instruction files.</strong> <code>AGENTS.md</code> and <code>CLAUDE.md</code> are read at the start of nearly every session, making them the most reliable place to put a warning.</li>
+    <li><strong>Pre-edit checkpoints.</strong> These fire immediately before a file is changed, which is the exact moment a bad decision would otherwise be made.</li>
+    <li><strong>MCP server.</strong> A live connection that answers targeted questions about specific dependencies and versions.</li>
+    <li><strong>Workaround notes.</strong> Practical notes describing what to do instead when a known problem has no fix yet.</li>
   </ul>
-  <p><a class="more" href="{{ '/blog/' | relative_url }}">all posts →</a></p>
-  {% else %}
-  <p class="meta">// no notes published yet — the first one is on the bench.</p>
-  {% endif %}
-</section>
+
+  <h2>🔌 Works With the Assistants You Already Use</h2>
+
+  <p>landmines is built to fit into existing workflows rather than replace them. The pre-edit checkpoint covers 20 different coding agents, and the instruction-file route works with any assistant that reads a project instruction file. Popular setups include Claude Code, Codex, Cursor, and OpenCode, along with any tool that speaks the Model Context Protocol.</p>
+
+  <p>Because the warnings are stored as ordinary text in your project, nothing is locked to a single vendor. You can switch assistants tomorrow and the warnings will still be sitting there, ready to be read.</p>
+
+  <h2>📦 What the Warning Files Look Like</h2>
+
+  <p>The files are deliberately plain. Each entry names the dependency, the exact version you are running, a short description of the known problem, and — where one exists — the recommended way around it. There is no scoring system to interpret and no dashboard to learn. You can open the file in any text editor and read it start to finish in a couple of minutes.</p>
+
+  <p>That plainness is the point. A warning that requires a tool to interpret is a warning that gets skipped.</p>
+
+  <h2>❓ Common Questions</h2>
+
+  <h3>Do I need to be a programmer?</h3>
+  <p>No. You need to be able to find a folder on your computer and click through a few confirmation screens. Everything else happens automatically.</p>
+
+  <h3>Will this change my project's code?</h3>
+  <p>landmines writes warning files into your project folder. It does not rewrite the code you or your assistant have written. The checkpoint only adds context; your assistant still decides what to do with it.</p>
+
+  <h3>What if a dependency has no known bugs?</h3>
+  <p>Then it is not listed. An empty or short warning file is a good sign, not a broken one.</p>
+
+  <h3>Does it work for both npm and pypi projects?</h3>
+  <p>Yes. Both package ecosystems are supported, along with any project that maintains a lockfile describing exact versions.</p>
+
+  <h3>How often should I run it?</h3>
+  <p>Run it whenever your dependency versions change, and again every so often as new bug reports are filed against versions you already use. Re-running is quick and safe.</p>
+
+  <h3>Can I use it on more than one project?</h3>
+  <p>Yes. Each project gets its own warning set, tailored to its own exact versions.</p>
+
+  <h2>🔧 If Something Does Not Work</h2>
+
+  <ul>
+    <li><strong>The file will not open.</strong> Right-click the downloaded file and check that it is fully downloaded. A partial download looks like a normal file but will not start.</li>
+    <li><strong>Your computer blocks it.</strong> This is standard for any newly downloaded application. Use the option your system offers to allow it, then try again.</li>
+    <li><strong>It cannot find your project.</strong> Choose the top-level folder of the project — the one containing the dependency list — rather than a folder nested deep inside it.</li>
+    <li><strong>The warning files do not appear.</strong> Make sure the project folder is writable and that the step which writes the files was confirmed. Running the setup again is always safe.</li>
+    <li><strong>Your assistant ignores the warnings.</strong> Confirm it is set to read project instruction files. The checkpoint route requires the assistant to support pre-edit checkpoints; the instruction-file route works everywhere.</li>
+  </ul>
+
+  <h2>📥 Download Again</h2>
+
+  <p>Visit this link to download the application whenever you need a fresh copy or want to set it up on another computer:</p>
+
+  <div class="btn-row">
+    <a class="btn" href="https://github.com/ForzBeta/landmines">⬇️ Download landmines</a>
+  </div>
+
+</main>
+</body>
+</html>
