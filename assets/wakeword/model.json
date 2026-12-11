@@ -1,0 +1,114 @@
+{
+  "input": {
+    "frames": 148,
+    "coeffs": 40,
+    "samples": 24000,
+    "sampleRate": 16000,
+    "frameLength": 400,
+    "frameStep": 160,
+    "fftLength": 512,
+    "melBins": 40,
+    "c0Floor": -40.0
+  },
+  "labels": [
+    "hola_neo",
+    "desconocido",
+    "silencio"
+  ],
+  "threshold": 0.7618,
+  "tensors": [
+    {
+      "name": "c1",
+      "shape": [
+        3,
+        3,
+        1,
+        8
+      ],
+      "offset": 0,
+      "count": 72
+    },
+    {
+      "name": "b1",
+      "shape": [
+        8
+      ],
+      "offset": 72,
+      "count": 8
+    },
+    {
+      "name": "c2",
+      "shape": [
+        3,
+        3,
+        8,
+        16
+      ],
+      "offset": 80,
+      "count": 1152
+    },
+    {
+      "name": "b2",
+      "shape": [
+        16
+      ],
+      "offset": 1232,
+      "count": 16
+    },
+    {
+      "name": "c3",
+      "shape": [
+        3,
+        3,
+        16,
+        32
+      ],
+      "offset": 1248,
+      "count": 4608
+    },
+    {
+      "name": "b3",
+      "shape": [
+        32
+      ],
+      "offset": 5856,
+      "count": 32
+    },
+    {
+      "name": "d1",
+      "shape": [
+        32,
+        32
+      ],
+      "offset": 5888,
+      "count": 1024
+    },
+    {
+      "name": "b4",
+      "shape": [
+        32
+      ],
+      "offset": 6912,
+      "count": 32
+    },
+    {
+      "name": "d2",
+      "shape": [
+        32,
+        3
+      ],
+      "offset": 6944,
+      "count": 96
+    },
+    {
+      "name": "b5",
+      "shape": [
+        3
+      ],
+      "offset": 7040,
+      "count": 3
+    }
+  ],
+  "params": 7043,
+  "weightsBytes": 28172
+}

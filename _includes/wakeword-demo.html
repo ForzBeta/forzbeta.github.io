@@ -1,0 +1,40 @@
+<figure class="ww" id="wakeword-demo"
+        data-model="{{ '/assets/wakeword/model.json' | relative_url }}"
+        data-weights="{{ '/assets/wakeword/weights.bin' | relative_url }}"
+        data-filterbank="{{ '/assets/wakeword/filterbank.bin' | relative_url }}"
+        data-reference="{{ '/assets/wakeword/reference.json' | relative_url }}"
+        data-clips="{{ '/assets/wakeword/clips/' | relative_url }}">
+  <div class="ww-head">
+    <p class="ww-title">// 1.5 s → mfcc 148×40 → cnn</p>
+    <p class="ww-status js-ww-status is-loading"><span class="dot"></span><span class="js-ww-status-text">queued — scroll to load</span></p>
+  </div>
+
+  <div class="ww-verdict">
+    <span class="ww-score js-ww-score">—</span>
+    <div class="ww-vtext">
+      <p class="ww-class js-ww-class">waiting</p>
+      <p class="ww-note js-ww-note">pick a clip or record 1.5 s</p>
+    </div>
+  </div>
+  <div class="ww-gauge" aria-hidden="true"><span class="js-ww-gauge"></span><i></i></div>
+
+  <div class="ww-clips js-ww-clips" role="group" aria-label="recorded clips"></div>
+
+  <canvas class="ww-wave js-ww-wave" role="img" aria-label="Waveform of the 1.5 second window"></canvas>
+  <canvas class="ww-mfcc js-ww-mfcc" role="img" aria-label="MFCC of the same window, 148 frames by 40 coefficients"></canvas>
+
+  <ul class="ww-probs js-ww-probs" aria-label="class scores"></ul>
+
+  <div class="ww-ctl">
+    <button type="button" class="ww-btn ww-btn-main js-ww-play" disabled>▶ play</button>
+    <button type="button" class="ww-btn js-ww-rec" disabled>● record 1.5 s</button>
+    <span class="ww-count js-ww-count"></span>
+  </div>
+  <p class="ww-stats js-ww-stats">—</p>
+</figure>
+
+<noscript><p class="meta">// this demo needs JavaScript: the model runs locally in your browser.</p></noscript>
+
+<script src="{{ '/assets/js/wakeword-mfcc.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/wakeword-model.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/wakeword-demo.js' | relative_url }}" defer></script>

@@ -1,0 +1,76 @@
+{
+ "clips": [
+  {
+   "file": "hola-1.wav",
+   "src": "firmware/dataset/hola_neo/0001.wav",
+   "label": "hola_neo",
+   "scores": [
+    0.999923,
+    7.7e-05,
+    0.0
+   ],
+   "pcmSha": "5eadce3ce8d0d048be6c08b50780271ea30eaf54eb114bfad537b1cdd43a4fec",
+   "worst": 1.4551915228366852e-10
+  },
+  {
+   "file": "hola-2.wav",
+   "src": "firmware/dataset/hola_neo/0002.wav",
+   "label": "hola_neo",
+   "scores": [
+    0.999992,
+    8e-06,
+    0.0
+   ],
+   "pcmSha": "0eea9be5f221d2894743dc324542e4c50211982c50b8dd3ef38436aef4e78782",
+   "worst": 8.185452315956354e-12
+  },
+  {
+   "file": "hola-3.wav",
+   "src": "firmware/dataset/hola_neo/0003.wav",
+   "label": "hola_neo",
+   "scores": [
+    0.999997,
+    3e-06,
+    0.0
+   ],
+   "pcmSha": "1d1ec4d094904c3aced5b4ec44598d8a77c24edf179b23c22962a6d491ae704a",
+   "worst": 5.002220859751105e-12
+  },
+  {
+   "file": "similar-1.wav",
+   "src": "firmware/dataset/neg_similares/h1_d050_frente_L001_b003.wav",
+   "label": "desconocido",
+   "scores": [
+    0.000157,
+    0.999842,
+    0.0
+   ],
+   "pcmSha": "b6ccae4640325c5d9b431e10f6f57a3698fd9112bbf7f078301b51f3ec14c453",
+   "worst": 5.966285243630409e-10
+  },
+  {
+   "file": "similar-2.wav",
+   "src": "firmware/dataset/neg_similares/h1_d050_frente_L001_b003.wav",
+   "label": "desconocido",
+   "scores": [
+    0.000157,
+    0.999842,
+    0.0
+   ],
+   "pcmSha": "b6ccae4640325c5d9b431e10f6f57a3698fd9112bbf7f078301b51f3ec14c453",
+   "worst": 5.966285243630409e-10
+  },
+  {
+   "file": "silencio-1.wav",
+   "src": "firmware/dataset/silencio/0001.wav",
+   "label": "silencio",
+   "scores": [
+    2e-06,
+    9e-06,
+    0.999989
+   ],
+   "pcmSha": "eff18f20d2da35cf795359f8c317ef36fb9d5149625f4290975c808462d56146",
+   "worst": 1.1920928955078125e-07
+  }
+ ]
+}

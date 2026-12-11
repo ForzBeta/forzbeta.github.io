@@ -40,6 +40,8 @@ Server:   Whisper → intent ─┬─ command → real APIs
 
 ![Wake word confusion matrix](https://raw.githubusercontent.com/techmiguel/neo-robot/main/docs/metrics/wake_word_20261020/matriz_confusion_int8.png)
 
+The wake word also runs in your browser, with the same front-end and the same weights: [try it on a real clip or your own voice](/lab/wakeword/).
+
 ## Failure modes, handled
 
 Every error message is prerecorded in the firmware, so NEO can tell you the server is down without a server. Wi-Fi sleeps after 10 min idle and the CPU drops to 80 MHz while the wake word keeps listening.
