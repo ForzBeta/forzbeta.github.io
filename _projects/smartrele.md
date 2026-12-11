@@ -2,10 +2,11 @@
 title: SmartRele
 repo: smartRele
 order: 5
+related: loadpilot
 year: 2026
-summary: A single-channel Wi-Fi relay for 110–120 VAC and 10 A loads, built around the ESP-12F. Open hardware, ordered fully assembled from JLCPCB.
+description: A single-channel Wi-Fi relay for 110–120 VAC and 10 A loads, built around the ESP-12F. Open hardware, ordered fully assembled from JLCPCB.
 tags: [ESP8266, KiCad, Mains, Power]
-cover: https://raw.githubusercontent.com/techmiguel/smartRele/main/docs/pcb_top.png
+image: https://raw.githubusercontent.com/techmiguel/smartRele/main/docs/pcb_top.png
 ---
 
 ## What it is

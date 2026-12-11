@@ -2,10 +2,11 @@
 title: Gesture Recognition
 repo: gesture-recognition
 order: 6
+related: neo
 year: 2026
-summary: End-to-end embedded AI — IMU gesture recognition on an ESP32-S3, from data capture and training to on-device inference. 98.5 % test accuracy.
+description: End-to-end embedded AI — IMU gesture recognition on an ESP32-S3, from data capture and training to on-device inference. 98.5 % test accuracy.
 tags: [TinyML, IMU, TFLite Micro, ESP32-S3]
-cover: https://raw.githubusercontent.com/techmiguel/gesture-recognition/main/server_python_capture_data/training_results.png
+image: https://raw.githubusercontent.com/techmiguel/gesture-recognition/main/server_python_capture_data/training_results.png
 ---
 
 ## What it is

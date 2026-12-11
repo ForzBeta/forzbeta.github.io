@@ -101,7 +101,7 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
 /* página de proyecto */
 .project h1 { margin-bottom: 12px; }
 .project .lead { margin: 0 0 40px; }
-.project .cover { display: block; width: 100%; margin-bottom: 48px; background: #fff; }
+.project .cover { display: block; width: 100%; height: auto; margin-bottom: 48px; background: #fff; }
 .project td img { margin: 0; }
 .project table { display: block; overflow-x: auto; }
 .project td { vertical-align: top; }
@@ -117,6 +117,10 @@ hr { border: 0; height: 1px; background: var(--line); margin: 3em 0; }
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
 }
 .post a.repo:hover { background: rgba(0, 229, 255, .08); }
+
+.related { margin-top: 72px; }
+.post .related a.card { color: var(--text); border: 1px solid var(--line); max-width: 420px; }
+.post .related a.card:hover { border-color: rgba(0, 229, 255, .5); }
 
 /* resaltado rouge */
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cp { color: #5c6370; font-style: italic; }

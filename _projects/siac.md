@@ -2,10 +2,11 @@
 title: SIAC
 repo: siac-environmental-monitoring-system
 order: 8
+related: xport-alarm
 year: 2022
-summary: An environmental information system for citizens built on open hardware. Undergraduate thesis at CUJAE, published in a peer-reviewed journal.
+description: An environmental information system for citizens built on open hardware. Undergraduate thesis at CUJAE, published in a peer-reviewed journal.
 tags: [Arduino, Raspberry Pi, MQTT]
-cover: https://raw.githubusercontent.com/techmiguel/siac-environmental-monitoring-system/main/docs/diagrams/hardware-block-diagram.png
+image: https://raw.githubusercontent.com/techmiguel/siac-environmental-monitoring-system/main/docs/diagrams/hardware-block-diagram.png
 ---
 
 ## The problem

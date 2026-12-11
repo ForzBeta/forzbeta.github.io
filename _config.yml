@@ -1,11 +1,20 @@
-title: Miguel
+title: "Miguel — Embedded systems & edge AI engineer"
 tagline: Embedded systems · Edge AI · Open hardware
 description: Embedded systems engineer. Firmware, KiCad hardware and on-device AI — from sensor to inference, no cloud required.
-author: Miguel
+author:
+  name: Miguel
+  url: https://github.com/techmiguel
 lang: en
+locale: en_US
 url: https://techmiguel.github.io
 baseurl: ""
 github_user: techmiguel
+image: /assets/img/og.png
+logo: /assets/img/og.png
+social:
+  name: Miguel
+  links:
+    - https://github.com/techmiguel
 
 permalink: /blog/:year/:title/
 markdown: kramdown
@@ -27,6 +36,7 @@ defaults:
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 exclude:
   - README.md

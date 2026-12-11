@@ -2,10 +2,11 @@
 title: NEO
 repo: neo-robot
 order: 2
+related: gesture-recognition
 year: 2026
-summary: An open-source ESP32-S3 voice assistant with an offline wake word, Whisper, a local LLM and streaming speech. Every number measured on the real board.
+description: An open-source ESP32-S3 voice assistant with an offline wake word, Whisper, a local LLM and streaming speech. Every number measured on the real board.
 tags: [ESP32-S3, TinyML, LLM, Voice]
-cover: https://raw.githubusercontent.com/techmiguel/neo-robot/main/docs/metrics/consumo_20261024_preliminar/traza_interaccion.png
+image: https://raw.githubusercontent.com/techmiguel/neo-robot/main/docs/metrics/consumo_20261024_preliminar/traza_interaccion.png
 ---
 
 ## The idea

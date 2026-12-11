@@ -2,8 +2,9 @@
 title: LoadPilot
 repo: LoadPilot
 order: 4
+related: smartrele
 year: 2026
-summary: A load manager for hybrid solar inverters that stretches the battery through grid outages. Piloted at home, sold to a client.
+description: A load manager for hybrid solar inverters that stretches the battery through grid outages. Piloted at home, sold to a client.
 tags: [ESP8266, Modbus, Solar, C++]
 ---
 

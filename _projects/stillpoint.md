@@ -2,10 +2,11 @@
 title: Stillpoint
 repo: stillpoint
 order: 1
+related: neo
 year: 2026
-summary: A privacy-first ceiling sensor that counts people, knows their posture and reports falls — with a 60 GHz radar instead of a camera.
+description: A privacy-first ceiling sensor that counts people, knows their posture and reports falls — with a 60 GHz radar instead of a camera.
 tags: [mmWave, Matter, KiCad, C]
-cover: https://raw.githubusercontent.com/techmiguel/stillpoint/main/docs/img/exploded.png
+image: https://raw.githubusercontent.com/techmiguel/stillpoint/main/docs/img/exploded.png
 ---
 
 ## The problem

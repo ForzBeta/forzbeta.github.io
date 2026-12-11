@@ -2,8 +2,9 @@
 title: kicad-verify
 repo: kicad-verify
 order: 3
+related: smartrele
 year: 2026
-summary: A verification gate for KiCad boards, built for AI agents as well as CLI and CI. It says what is wrong, what it could not check, and why.
+description: A verification gate for KiCad boards, built for AI agents as well as CLI and CI. It says what is wrong, what it could not check, and why.
 tags: [Python, KiCad, CI, AI agents]
 ---
 

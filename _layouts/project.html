@@ -1,11 +1,23 @@
 ---
 layout: default
 ---
+{% assign rel = site.projects | where: "slug", page.related | first %}
 <article class="post project">
   <p class="meta"><a href="{{ '/#projects' | relative_url }}">← projects</a> · {{ page.year }} · {{ page.tags | join: ' · ' }}</p>
   <h1>{{ page.title }}</h1>
-  <p class="lead">{{ page.summary }}</p>
-  {% if page.cover %}<img class="cover" src="{{ page.cover }}" alt="{{ page.title }}">{% endif %}
+  <p class="lead">{{ page.description }}</p>
+  {% if page.image %}<img class="cover" src="{{ page.image }}" alt="{{ page.title }}" fetchpriority="high">{% endif %}
   {{ content }}
   <a class="repo" href="https://github.com/{{ site.github_user }}/{{ page.repo }}">→ github.com/{{ site.github_user }}/{{ page.repo }}</a>
+
+  {% if rel %}
+  <aside class="related">
+    <h2 class="label">related project</h2>
+    <a class="card" href="{{ rel.url | relative_url }}">
+      <div class="card-head"><h3>{{ rel.title }}</h3><span class="meta">{{ rel.year }}</span></div>
+      <p>{{ rel.description }}</p>
+      <p class="tags">{{ rel.tags | join: ' · ' }}</p>
+    </a>
+  </aside>
+  {% endif %}
 </article>
