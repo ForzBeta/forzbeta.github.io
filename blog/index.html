@@ -5,8 +5,12 @@ description: Notes on firmware, PCB design and on-device AI by Miguel.
 permalink: /blog/
 ---
 <h1 class="label">// writing</h1>
+{% if site.posts.size > 0 %}
 <ul class="posts">
   {% for post in site.posts %}
   <li><time>{{ post.date | date: '%Y-%m-%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
   {% endfor %}
 </ul>
+{% else %}
+<p class="meta">// nothing here yet. Notes on firmware, PCB design and on-device AI will land soon.</p>
+{% endif %}
