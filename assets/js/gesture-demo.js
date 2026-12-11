@@ -197,14 +197,8 @@
     ctx.fillText(axisFmt(hi, span), padL - 7, y(hi));
     ctx.fillText(axisFmt(lo, span), padL - 7, y(lo));
 
-    // rótulo del panel, con fondo para no pisar las trazas
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
+    // rótulo del panel: se dibuja al final para quedar por encima de las trazas
     var lw = ctx.measureText(label).width;
-    ctx.fillStyle = 'rgba(12,14,18,.85)';
-    ctx.fillRect(padL + 3, top + 3, lw + 10, 14);
-    ctx.fillStyle = 'rgba(122,128,140,.8)';
-    ctx.fillText(label, padL + 8, top + 5);
 
     // trazas hasta el progreso
     var upto = Math.max(1, Math.round(progress * T));
@@ -231,10 +225,17 @@
       ctx.lineTo(hx + .5, top + height);
       ctx.stroke();
     }
+    // rótulo, encima de las trazas
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = 'rgba(12,14,18,.88)';
+    ctx.fillRect(padL + 3, top + 3, lw + 10, 14);
+    ctx.fillStyle = 'rgba(122,128,140,.85)';
+    ctx.fillText(label, padL + 8, top + 5);
+
     ctx.restore();
     return padL;
   }
-
   function render(i) {
     if (!ctx) return;
     ctx.clearRect(0, 0, W, H);
